@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://crhff4j77x10i"]
+
+[ext_resource type="Script" uid="uid://cobro4qxybqxg" path="res://addons/scatterbrush/dock/dock.gd" id="1_ohcrv"]
+[ext_resource type="Script" uid="uid://daq3xjx8msa5l" path="res://addons/scatterbrush/dock/nodeselector.gd" id="2_oafyp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oafyp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_275b7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tuqqj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyu40"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oybo3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g77vc"]
+
+[node name="Dock" type="ScrollContainer" unique_id=298197245]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 148.0
+offset_bottom = 203.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ohcrv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1086775127]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoadSaveContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1680508967]
+layout_mode = 2
+
+[node name="LoadButton" type="Button" parent="VBoxContainer/LoadSaveContainer" unique_id=1176966615]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/LoadSaveContainer" unique_id=1925529804]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save"
+
+[node name="GenerationSettingsContainer" type="GridContainer" parent="VBoxContainer" unique_id=60218108]
+layout_mode = 2
+columns = 2
+metadata/_edit_lock_ = true
+
+[node name="ParentNodeLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer" unique_id=2012358492]
+layout_mode = 2
+tooltip_text = "The parent node under which any new objects will be created. Drag an existing node from your scene into the box here."
+mouse_filter = 1
+text = "Parent Node"
+
+[node name="ParentNodeInput" type="LineEdit" parent="VBoxContainer/GenerationSettingsContainer" unique_id=1665778299]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "<empty>"
+alignment = 1
+editable = false
+clear_button_enabled = true
+script = ExtResource("2_oafyp")
+
+[node name="GroupNameLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer" unique_id=1997200423]
+layout_mode = 2
+tooltip_text = "The name of a group which all added nodes will be added to. Any nodes with this group name will be considered part of the generation allowing you to paint over existing areas without duplication."
+mouse_filter = 1
+text = "Group Name"
+
+[node name="GroupNameInput" type="LineEdit" parent="VBoxContainer/GenerationSettingsContainer" unique_id=793942059]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BrushShapeLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer" unique_id=242328556]
+layout_mode = 2
+tooltip_text = "Determines the shape of the brush."
+mouse_filter = 1
+text = "Brush Shape"
+
+[node name="BrushShapeInput" type="OptionButton" parent="VBoxContainer/GenerationSettingsContainer" unique_id=1822530956]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Circle"
+popup/item_0/id = 0
+popup/item_1/text = "Square"
+popup/item_1/id = 1
+
+[node name="BrushSizeLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer" unique_id=305256301]
+layout_mode = 2
+tooltip_text = "Determines the size of the brush."
+mouse_filter = 1
+text = "Brush Size"
+
+[node name="BrushSizeInput" type="SpinBox" parent="VBoxContainer/GenerationSettingsContainer" unique_id=1998850817]
+unique_name_in_owner = true
+layout_mode = 2
+value = 100.0
+allow_greater = true
+
+[node name="ResourceLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer" unique_id=342831646]
+layout_mode = 2
+tooltip_text = "The resources (of type PackedScene) which will be painted onto the scene"
+mouse_filter = 1
+text = "Resource"
+
+[node name="ResourcesControl" type="VBoxContainer" parent="VBoxContainer/GenerationSettingsContainer" unique_id=730105760]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResourcesContainer" type="GridContainer" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl" unique_id=1296429598]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+
+[node name="EnabledHeader" type="Label" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl/ResourcesContainer" unique_id=1054458385]
+layout_mode = 2
+tooltip_text = "Determines whether this resource will be included in the generation."
+mouse_filter = 1
+text = "Enabled"
+horizontal_alignment = 1
+
+[node name="ResourceLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl/ResourcesContainer" unique_id=437166761]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "The resource which will be painted."
+mouse_filter = 1
+text = "Resource"
+horizontal_alignment = 1
+
+[node name="WeightLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl/ResourcesContainer" unique_id=501029018]
+layout_mode = 2
+tooltip_text = "The proportion of resources which will be of this type."
+mouse_filter = 1
+text = "Weight"
+horizontal_alignment = 1
+
+[node name="RadiusLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl/ResourcesContainer" unique_id=826820822]
+layout_mode = 2
+tooltip_text = "The minimum distance surrounding resources of this type."
+mouse_filter = 1
+text = "Radius"
+horizontal_alignment = 1
+
+[node name="BlankLabel" type="Label" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl/ResourcesContainer" unique_id=1653283794]
+layout_mode = 2
+
+[node name="AddResourceButton" type="Button" parent="VBoxContainer/GenerationSettingsContainer/ResourcesControl" unique_id=1865255498]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add"
+
+[node name="AdvancedSettingsFoldableContainer" type="FoldableContainer" parent="VBoxContainer" unique_id=998122285]
+layout_mode = 2
+theme_override_styles/title_panel = SubResource("StyleBoxEmpty_oafyp")
+theme_override_styles/title_hover_panel = SubResource("StyleBoxEmpty_275b7")
+theme_override_styles/title_collapsed_panel = SubResource("StyleBoxEmpty_tuqqj")
+theme_override_styles/title_collapsed_hover_panel = SubResource("StyleBoxEmpty_cyu40")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oybo3")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_g77vc")
+folded = true
+title = "Advanced Options"
+
+[node name="AdvancedSettingsContainer" type="GridContainer" parent="VBoxContainer/AdvancedSettingsFoldableContainer" unique_id=278684078]
+visible = false
+layout_mode = 2
+columns = 2
+
+[node name="MaxItemsLabel" type="Label" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=803128753]
+layout_mode = 2
+tooltip_text = "The maximum number of objects which will be created. If this limit is reached, generation will finish and a warning printed to the console. Set to 0 to disable."
+mouse_filter = 1
+text = "Maximum Objects"
+
+[node name="MaxItemsInput" type="SpinBox" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=782077514]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+rounded = true
+allow_greater = true
+
+[node name="MaxMsLabel" type="Label" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=1989071719]
+layout_mode = 2
+tooltip_text = "The maximum amount of time to spend generating. If generation takes longer than this, generation will finish and a warning will be printed to the console. Set to 0 to disable."
+mouse_filter = 1
+text = "Maximum Time"
+
+[node name="MaxMsInput" type="SpinBox" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=1644450875]
+unique_name_in_owner = true
+layout_mode = 2
+step = 0.1
+value = 200.0
+allow_greater = true
+suffix = "seconds"
+
+[node name="MaxAttemptsLabel" type="Label" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=377764002]
+layout_mode = 2
+tooltip_text = "The number of attempts to generate a new object around an existing object before it will be considered as complete. A higher number will fill the area more densely, but increase the computation required."
+mouse_filter = 1
+text = "Maximum Attempts"
+
+[node name="MaxAttemptsInput" type="SpinBox" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=701496261]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 1000.0
+value = 30.0
+rounded = true
+
+[node name="DistanceModeLabel" type="Label" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=467153262]
+layout_mode = 2
+tooltip_text = "The algorithm to use when calculating the minimum distance required between two resources with different radii."
+mouse_filter = 1
+text = "Reconciliation Mode"
+
+[node name="DistanceModeInput" type="OptionButton" parent="VBoxContainer/AdvancedSettingsFoldableContainer/AdvancedSettingsContainer" unique_id=591356961]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Minimum"
+popup/item_0/id = 0
+popup/item_1/text = "Maximum"
+popup/item_1/id = 1
+popup/item_2/text = "Mean"
+popup/item_2/id = 2
