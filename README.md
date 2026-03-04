@@ -35,10 +35,6 @@ Select the root node in your scene, and then click on the
 click and drag over your scene when the reticle is visible to paint
 nodes onto the scene.
 
-To delete tiles, hold down control and then click and drag over the
-region you wish to erase.
-
-To select a tileset based on a tile in your world, hold down Alt
-(Option on mac) to enter eyedrop mode, and click on a tile to select
-it.
+To delete nodes in the selected region, hold down Ctrl before and during
+clicking and dragging.
 
